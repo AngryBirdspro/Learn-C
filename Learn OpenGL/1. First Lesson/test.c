@@ -11,7 +11,14 @@ int windowHeight = 600;
 // Circle properties
 float circleX = 400.0f;  // Start in center
 float circleY = 300.0f;
-float circleRadius = 20.0f;  // Diameter 40px
+float circleRadius = 20.0f;  // Diameter 80px
+
+float red = 0.0f;
+float green = 0.0f;
+float blue = 0.0f;
+float redchange = 0.01f;
+float greenchange = 0.01f;
+float bluechange = 0.01f;
 
 float speed = 500.0f; // Pixels per second
 
@@ -40,7 +47,7 @@ void key_callback(GLFWwindow* window, int key, int scancode, int action, int mod
 
 void drawCircle(float x, float y, float radius, int segments) {
     glBegin(GL_TRIANGLE_FAN);
-    glColor3f(1.0f, 1.0f, 0.0f); // Yellow
+    glColor3f(red,green, blue); // Yellow
     glVertex2f(x, y);
     for (int i = 0; i <= segments; i++) {
         float angle = 2.0f * M_PI * i / segments;
@@ -52,10 +59,52 @@ void drawCircle(float x, float y, float radius, int segments) {
 void updatePosition(float deltaTime) {
     float dx = 0.0f, dy = 0.0f;
 
-    if (keys[GLFW_KEY_LEFT] || keys[GLFW_KEY_A]) dx -= speed * deltaTime;
-    if (keys[GLFW_KEY_RIGHT] || keys[GLFW_KEY_D]) dx += speed * deltaTime;
-    if (keys[GLFW_KEY_UP] || keys[GLFW_KEY_W]) dy += speed * deltaTime;
-    if (keys[GLFW_KEY_DOWN] || keys[GLFW_KEY_S]) dy -= speed * deltaTime;
+    if (keys[GLFW_KEY_LEFT] || keys[GLFW_KEY_A]) 
+    {
+        dx -= speed * deltaTime;
+        red += redchange;
+        if (red > 1.0f || red < 0.0f) 
+        {
+            redchange = redchange * -1;
+        }
+    }
+    if (keys[GLFW_KEY_RIGHT] || keys[GLFW_KEY_D])
+    {
+        dx += speed * deltaTime;
+        green += greenchange;
+        if (green > 1.0f || green < 0.0f)
+        {
+            greenchange = greenchange * -1;
+        }
+    }
+    if (keys[GLFW_KEY_UP] || keys[GLFW_KEY_W])
+    {
+        dy += speed * deltaTime;
+        blue += bluechange;
+        if (blue > 1.0f || blue < 0.0f) 
+        {
+            bluechange = bluechange * -1;
+        }
+    }
+    if (keys[GLFW_KEY_DOWN] || keys[GLFW_KEY_S])
+    {
+        dy -= speed * deltaTime;
+        red += redchange;
+        if (red > 1.0f || red < 0.0f) 
+        {
+            redchange = redchange * -1;
+        }
+        green += greenchange;
+        if (green > 1.0f || green < 0.0f) 
+        {
+            greenchange = greenchange * -1;
+        }
+        blue += bluechange;
+        if (blue > 1.0f || blue < 0.0f) 
+        {
+            bluechange = bluechange * -1;
+        }
+    }
 
     circleX += dx;
     circleY += dy;

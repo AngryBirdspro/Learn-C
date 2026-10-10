@@ -29,3 +29,14 @@ printf("%p\n", x);
 // Also printing the first referenced value to prove the array name is a pointer for its first element
 printf("%p\n", y);
 ```
+
+## Pointer Arithmetic
+**Pointer arithmetic** means changing the value of a pointer to have it point to a different memory location. Because elements in arrays are next to each other, adding/subtracting to a pointer *shifts the memory address left or right*.
+
+```c
+int numbers[] = {1, 2, 3, 4, 5};
+int *ptr = numbers;
+printf("%d\n", *ptr); // 1
+printf("%d\n", *(ptr + 1)); // 2
+printf("%d\n", *(ptr + 2)); // 3
+```

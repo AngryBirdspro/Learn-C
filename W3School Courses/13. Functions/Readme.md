@@ -16,3 +16,55 @@ The difference between a **function declaration** vs a **function definition** i
 
 ## Function recursion
 The term **function recursion** simply means when a function calls itself which can be useful sometimes to _break complicated problems down into more simple problems_.
+
+## Inline Functions
+In C, an **inline function** is a function that a function that executes its definition directly to where it is called instead of jumping back to read it.
+```c
+inline int Function()
+{
+    // Code that will be copied to places it is called
+}
+```
+
+## Function pointer
+A **pointer function**, as the name suggests, *points to a function*. This means that the function can also be called using the pointer, as well as allowing the user to decide which function to call while the program is running, or when to pass a function parameter to another. This is essentially saving one's phone number, where the user saves the phone number of someone so they can decide when to call them later.
+```
+returnType (*pointer) (parameterType1, parameterType2...)
+```
+
+```c
+int (*ptr)(int, int); // A pointer that points to a function that takes in 2 intergers and returns an integer
+```
+
+### Assigning a function to a pointer
+```c
+ptr = add
+ptr = &add
+```
+
+### Calling a function using a pointer
+```c
+ptr(5, 3)
+(*ptr)(5, 3)
+```
+
+### How function pointers relate to memory address
+The **name** of a function points to the *memory location of its code* meaning the function name already is a pointer. Assigning function pointers basically just create a varibale that stores the memory address of the function so it can be changed/passed around.
+
+### Passing a function as a parameter
+Function pointers can be passed to other functions which is known as **callback**. As the name suggests, this is when a function call another function provided as input.
+```c
+void greet1() {printf("Morning\n");}
+void greet2() {printf("Morning\n");}
+
+void greet(void (*func)(void)) {
+    func();
+}
+
+int main()
+{
+    greet(greet1);
+    greet(greet2);
+    return 0;
+}
+```

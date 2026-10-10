@@ -23,9 +23,9 @@ strcat() concatenates (combines) 2 strings.
 strcpy() copies a string into another string.
 
 ## strcmp()
-strcmp() compares 2 strings, if they are equal, it will return 0, otherwise a random number will be returned.
+strcmp() compares 2 strings, if they are equal, it will return 0. Otherwise, as soon as a difference in character is discorvered, C will return the numerical difference between their ASCII value between the first and second strings. 
 
-# Escape character (\)
+# Escape character (\\)
 ## Description
 The backslash (known as the escape character in programming) is used in a string to allow the compiler to perform certain tasks such as ignore characters it usually would not or to inlude someting in the string
 
